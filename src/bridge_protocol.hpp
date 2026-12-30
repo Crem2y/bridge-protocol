@@ -11,44 +11,44 @@
 typedef uint8_t bridge_cmd_t;
 
 typedef struct _bridge_msg_t {
-  bridge_cmd_t cmd;                   // command code
-  uint8_t payload_size;               // max 16
-  uint8_t payload[PAYLOAD_MAX_SIZE];  // max payload size is 16 bytes
+    bridge_cmd_t cmd;                   // command code
+    uint8_t payload_size;               // max 16 or PAYLOAD_MAX_SIZE
+    uint8_t payload[PAYLOAD_MAX_SIZE];
 } bridge_msg_t;
 
 typedef struct _bridge_msg_queue_t {
-  bridge_msg_t queue[BRIDGE_MSG_QUEUE_SIZE];
-  size_t head;
-  size_t tail;
+    bridge_msg_t queue[BRIDGE_MSG_QUEUE_SIZE];
+    size_t head;
+    size_t tail;
 } bridge_msg_queue_t;
 
 typedef struct _bridge_protocol_t {
-  uint8_t header;                     // 0xAA
-  bridge_cmd_t cmd;                   // command code
-  uint8_t payload_size;               // max 16
-  uint8_t payload[PAYLOAD_MAX_SIZE];  // max payload size is 16 bytes
-  uint8_t checksum;                   // XOR of cmd and payload
-  uint8_t tail;                       // 0x55
+    uint8_t header;                     // 0xAA or BRIDGE_HEADER
+    bridge_cmd_t cmd;                   // command code
+    uint8_t payload_size;               // max 16 or PAYLOAD_MAX_SIZE
+    uint8_t payload[PAYLOAD_MAX_SIZE];
+    uint8_t checksum;                   // XOR of cmd and payload
+    uint8_t tail;                       // 0x55 or BRIDGE_TAIL
 } bridge_protocol_t;
 
 typedef struct _bridge_transport_t {
-  int (*readable)(void);
-  int (*read)(uint8_t*, size_t);
-  int (*writable)(void);
-  int (*write)(const uint8_t*, size_t);
+    int (*readable)(void);
+    int (*read)(uint8_t*, size_t);
+    int (*writable)(void);
+    int (*write)(const uint8_t*, size_t);
 } bridge_transport_t;
 
 typedef enum {
-  SEQ_WAIT_HEADER = 0,
-  SEQ_WAIT_COMMAND,
-  SEQ_WAIT_LENGTH,
-  SEQ_WAIT_PAYLOAD,
-  SEQ_WAIT_INTEGRITY,
-  SEQ_WAIT_TAIL
+    SEQ_WAIT_HEADER = 0,
+    SEQ_WAIT_COMMAND,
+    SEQ_WAIT_LENGTH,
+    SEQ_WAIT_PAYLOAD,
+    SEQ_WAIT_INTEGRITY,
+    SEQ_WAIT_TAIL
 } ProtocolSequence;
 
 class bridgeProtocol {
-  public:
+public:
     bridgeProtocol(void);
 
     void init(void);
@@ -60,7 +60,7 @@ class bridgeProtocol {
     void set_cmd_handler(void (*do_cmd)(const bridge_msg_t*));
     void set_transport_handler(bridge_transport_t* handlers);
 
-  private:
+private:
     ProtocolSequence parse_seq;
     bridge_msg_t parse_msg;
     bridge_protocol_t parse_cmd;
