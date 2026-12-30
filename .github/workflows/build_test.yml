@@ -1,0 +1,39 @@
+name: Build test
+
+on:
+  push:
+    tags:
+      - 'v*'
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - pc_loopback
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Configure CMake
+      run: cmake -S examples/${{ matrix.example }} -B build
+
+    - name: Build
+      run: cmake --build build --parallel
+
+    - name: Run example
+      run: ./build/${{ matrix.example }}
+
+    # - name: Run example
+    #   shell: bash
+    #   run: |
+    #     ./build/${{ matrix.example }} | tee output.log
+    #     grep -Fxq "B: received command 0x01" output.log
+    #     grep -Fxq "A: received command 0x02" output.log

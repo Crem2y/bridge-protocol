@@ -1,5 +1,6 @@
-
 # Bridge Protocol
+
+[![Build test](https://github.com/Crem2y/bridge-protocol/actions/workflows/build_test.yml/badge.svg)](https://github.com/Crem2y/bridge-protocol/actions/workflows/build_test.yml)
 
 A lightweight, transport-agnostic packet communication library for embedded systems, written in C++.
 
