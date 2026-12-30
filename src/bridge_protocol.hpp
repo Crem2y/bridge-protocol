@@ -1,5 +1,9 @@
 #pragma once
 
+#define BRIDGE_PROTOCOL_VERSION_MAJOR 1
+#define BRIDGE_PROTOCOL_VERSION_MINOR 0
+#define BRIDGE_PROTOCOL_VERSION_PATCH 0
+
 #include <stdint.h>
 #include <string.h>
 
