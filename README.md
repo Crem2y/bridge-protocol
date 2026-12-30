@@ -1,5 +1,6 @@
 # Bridge Protocol
 
+[![Version](https://img.shields.io/github/v/release/Crem2y/bridge-protocol?label=version&logo=github&color=blue)](https://github.com/Crem2y/bridge-protocol/releases/latest)
 [![Build test](https://github.com/Crem2y/bridge-protocol/actions/workflows/build_test.yml/badge.svg)](https://github.com/Crem2y/bridge-protocol/actions/workflows/build_test.yml)
 
 A lightweight, transport-agnostic packet communication library for embedded systems, written in C++.
