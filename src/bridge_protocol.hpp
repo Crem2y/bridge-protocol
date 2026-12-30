@@ -31,11 +31,11 @@ typedef struct _bridge_protocol_t {
   uint8_t tail;                       // 0x55
 } bridge_protocol_t;
 
-typedef struct _bridge_transport_t {  
-  int (*readable)(void);  
-  int (*read)(uint8_t*, size_t);  
-  int (*writable)(void);  
-  int (*write)(const uint8_t*, size_t);  
+typedef struct _bridge_transport_t {
+  int (*readable)(void);
+  int (*read)(uint8_t*, size_t);
+  int (*writable)(void);
+  int (*write)(const uint8_t*, size_t);
 } bridge_transport_t;
 
 typedef enum {
@@ -76,6 +76,7 @@ class bridgeProtocol {
 
     int push_tx(bridge_msg_t msg);
     int pop_tx(bridge_msg_t* msg);
+    int peek_tx(bridge_msg_t* msg);
 
     int push_rx(bridge_msg_t msg);
     int pop_rx(bridge_msg_t* msg);
@@ -84,8 +85,8 @@ class bridgeProtocol {
     bridge_protocol_t encode_packet(const bridge_msg_t* msg);
 
     void (*cmd_handler)(const bridge_msg_t*);
-    int (*readable)(void);  
-    int (*read)(uint8_t* buf, size_t max_size);  
-    int (*writable)(void);  
-    int (*write)(const uint8_t* data, size_t size);  
+    int (*readable)(void);
+    int (*read)(uint8_t* buf, size_t max_size);
+    int (*writable)(void);
+    int (*write)(const uint8_t* data, size_t size);
 };

@@ -62,6 +62,15 @@ int bridgeProtocol::pop_tx(bridge_msg_t* msg) {
   return 1; // Success
 }
 
+int bridgeProtocol::peek_tx(bridge_msg_t* msg) {
+  if (tx_msg_queue.head == tx_msg_queue.tail) {
+    return -1; // Queue is empty
+  }
+  *msg = tx_msg_queue.queue[tx_msg_queue.head];
+  return 1; // Success
+}
+
+
 int bridgeProtocol::push_rx(bridge_msg_t msg) {
   size_t next_tail = (rx_msg_queue.tail + 1) % BRIDGE_MSG_QUEUE_SIZE;
   if (next_tail == rx_msg_queue.head) {
@@ -231,20 +240,24 @@ void bridgeProtocol::process_io(void) {
   }
 
   bridge_msg_t msg;
-  bridge_protocol_t packet;
-  if(pop_tx(&msg) > 0) {
-    packet = encode_packet(&msg);
-    uint8_t buffer[sizeof(bridge_protocol_t)];
-    buffer[0] = packet.header;
-    buffer[1] = packet.cmd;
-    buffer[2] = packet.payload_size;
-    memcpy(&buffer[3], packet.payload, packet.payload_size);
-    buffer[3 + packet.payload_size] = packet.checksum;
-    buffer[4 + packet.payload_size] = packet.tail;
 
-    int tx_data_size = 5 + packet.payload_size;
-    if(writable() >= tx_data_size) {
-      write(buffer, tx_data_size);
+  if (peek_tx(&msg) > 0) {
+    size_t tx_data_size = 5 + msg.payload_size;
+
+    if (writable() >= (int)tx_data_size) {
+      // Encode packet
+      bridge_protocol_t packet = encode_packet(&msg);
+      uint8_t buffer[sizeof(bridge_protocol_t)];
+      buffer[0] = packet.header;
+      buffer[1] = packet.cmd;
+      buffer[2] = packet.payload_size;
+      memcpy(&buffer[3], packet.payload, packet.payload_size);
+      buffer[3 + packet.payload_size] = packet.checksum;
+      buffer[4 + packet.payload_size] = packet.tail;
+
+      if (write(buffer, tx_data_size) == (int)tx_data_size) {
+        pop_tx(&msg);
+      }
     }
   }
 }
